@@ -5,7 +5,7 @@ namespace App\Domains\Wallboard\Actions;
 use App\Domains\Reporting\Queries\BurndownSeriesQuery;
 use App\Domains\Reporting\Queries\SprintSummaryQuery;
 use App\Models\Sprint;
-use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -16,9 +16,8 @@ class BuildWallboardViewDataAction
         private BurndownSeriesQuery $burndownQuery,
     ) {}
 
-
     /**
-     * @param array<int, string> $types
+     * @param  array<int, string>  $types
      * @return array<string, mixed>
      */
     public function run(Sprint $sprint, array $types): array
@@ -26,28 +25,30 @@ class BuildWallboardViewDataAction
         $summary = $this->summaryQuery->run($sprint);
         $series = $this->burndownQuery->run($sprint, $types);
         $latestPoint = $series->last();
-        try {
-            $summaryDays = (int) ($utilCfg['summary_days'] ?? 7);
-            $debugUtil = (bool) ($utilCfg['debug'] ?? false);
 
-            [$summaryStart, $summaryEnd] = $this->lastWorkingDaysRange($summaryDays);
-
-
-            $dayStart = now()->startOfDay();
-            $dayEnd = now();
-
-        } catch (Throwable $e) {
-            $utilisationSummary = [
-                'total_percent' => null,
-                'per_machine' => [],
-                'range' => null,
-                'per_machine_range' => null,
-            ];
-            Log::warning('FourJaw utilisation fetch failed', [
-                'sprint_id' => $sprint->id,
-                'error' => $e->getMessage(),
-            ]);
-        }
+  //      dd('here', $summary, $series, $latestPoint);
+//
+//        try {
+//            $summaryDays = (int) ($utilCfg['summary_days'] ?? 7);
+//            $debugUtil = (bool) ($utilCfg['debug'] ?? false);
+//
+//            [$summaryStart, $summaryEnd] = $this->lastWorkingDaysRange($summaryDays);
+//
+//            $dayStart = now()->startOfDay();
+//            $dayEnd = now();
+//
+//        } catch (Throwable $e) {
+//            $utilisationSummary = [
+//                'total_percent' => null,
+//                'per_machine' => [],
+//                'range' => null,
+//                'per_machine_range' => null,
+//            ];
+//            Log::warning('FourJaw utilisation fetch failed', [
+//                'sprint_id' => $sprint->id,
+//                'error' => $e->getMessage(),
+//            ]);
+//        }
 
         return [
             'sprint' => $sprint,
@@ -70,7 +71,7 @@ class BuildWallboardViewDataAction
         $workingDays = array_map('intval', is_array($workingDays) ? $workingDays : []);
 
         $cursor = now()->subDay()->startOfDay();
-        while (!in_array($cursor->isoWeekday(), $workingDays, true)) {
+        while (! in_array($cursor->isoWeekday(), $workingDays, true)) {
             $cursor->subDay();
         }
 
@@ -79,7 +80,7 @@ class BuildWallboardViewDataAction
 
         while ($count < $days) {
             $cursor->subDay();
-            if (!in_array($cursor->isoWeekday(), $workingDays, true)) {
+            if (! in_array($cursor->isoWeekday(), $workingDays, true)) {
                 continue;
             }
             $count++;

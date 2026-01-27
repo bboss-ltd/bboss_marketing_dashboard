@@ -33,7 +33,7 @@ class LoadSprintRegistry extends Command
             throw new RuntimeException('Missing trello_sync.registry_board_id config.');
         }
 
-       // dd('rb', $registryBoardId);
+       //  dd('rb', $registryBoardId);
         $sprintCards = $trello->get("/boards/{$registryBoardId}/cards");
 
         dd($sprintCards);

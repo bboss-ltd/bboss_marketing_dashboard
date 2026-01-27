@@ -83,11 +83,6 @@ return [
         'dark',
     ],
 
-    // Users allowed to access Trello editing tools in the Remakes UI.
-    'trello_actions_allowed_emails' => [
-        config('auth.admin_user.email'),
-    ],
-
     // How many actions to request per poll
     'poll_limit' => 200,
 

@@ -21,7 +21,7 @@ class RunDashboard extends Command
      *
      * @var string
      */
-    protected $signature = 'trello:run-dashboard';
+        protected $signature = 'trello:run-dashboard';
 
     /**
      * The console command description.

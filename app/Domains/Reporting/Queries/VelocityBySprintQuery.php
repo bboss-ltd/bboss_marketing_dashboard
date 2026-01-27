@@ -46,7 +46,7 @@ final class VelocityBySprintQuery
 
         return $sprints->map(function (Sprint $sprint) use ($endSnapshotIds) {
             $end = $endSnapshotIds->get($sprint->id);
-            
+
             if (!$end) {
                 return [
                     'sprint_id' => $sprint->id,
