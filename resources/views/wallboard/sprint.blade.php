@@ -1,10 +1,10 @@
-@php use Illuminate\Support\Carbon;use Illuminate\Support\Str; @endphp
-    <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sprint Overview</title>
+    @livewireStyles
     <style>
         body {
             font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -194,37 +194,10 @@
 </head>
 <body>
 <div class="wrap">
-    @include('wallboard.partials.header')
-
-    @php
-        $endTotals = $summary['end_totals'] ?? null;
-        $hasEnd = $summary['has_end_snapshot'] ?? false;
-        $latestPointData = $latestPoint ?? [];
-        $rollover = $summary['rollover'] ?? ['cards_count' => 0, 'points' => 0];
-    @endphp
-
-    <div class="row">
-        <div style="display:flex; flex-direction:column; gap:16px;">
-            @include('wallboard.partials.burndown-card')
-        </div>
-
-    </div>
-    <div class="footerRow">
-        <div style="margin: auto">
-            @php($revision = config('app.revision') ?: 'dev')
-            @php($releasedAt = config('app.released_at'))
-            <div class="badge headerMetaBadge">
-                Rev: {{ Str::limit($revision, 12, '') }}
-                @if($releasedAt)
-                    <span style="margin-left:6px;">
-                    Published: {{ Carbon::parse($releasedAt)->format('m-d H:i') }}
-                </span>
-                @endif
-            </div>
-        </div>
-    </div>
+    @livewire('wallboard.sprint-board', ['sprint' => $sprint, 'types' => $types])
 </div>
 
+@livewireScripts
 @stack('scripts')
 
 </body>

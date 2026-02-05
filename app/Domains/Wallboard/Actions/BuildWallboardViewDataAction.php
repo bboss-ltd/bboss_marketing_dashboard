@@ -23,7 +23,8 @@ class BuildWallboardViewDataAction
     public function run(Sprint $sprint, array $types): array
     {
         $summary = $this->summaryQuery->run($sprint);
-        $series = $this->burndownQuery->run($sprint, $types);
+        $granularity = config('wallboard.burndown.daily_series', true) ? 'daily' : 'snapshot';
+        $series = $this->burndownQuery->run($sprint, $types, $granularity);
         $latestPoint = $series->last();
 
   //      dd('here', $summary, $series, $latestPoint);

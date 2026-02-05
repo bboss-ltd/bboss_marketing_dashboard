@@ -6,6 +6,8 @@ use App\Models\Card;
 use App\Models\Sprint;
 use App\Models\SprintSnapshot;
 use App\Models\SprintSnapshotCard;
+use App\Domains\Reporting\Queries\BurndownSeriesQuery;
+use Illuminate\Support\Facades\Cache;
 
 final class TakeSprintSnapshotAction
 {
@@ -47,6 +49,10 @@ final class TakeSprintSnapshotAction
                 ],
             ]);
         }
+
+        $cacheTypes = config('wallboard.burndown.cache_types', ['ad_hoc', 'end']);
+        $cacheKey = BurndownSeriesQuery::dailyCacheKey($sprint->id, $cacheTypes);
+        Cache::forget($cacheKey);
 
         return $snapshot;
     }

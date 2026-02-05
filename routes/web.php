@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ReportUiController;
+use App\Http\Controllers\Reports\TimeseriesController;
 use App\Http\Controllers\SprintController;
 use App\Http\Controllers\SprintSnapshotController;
 use App\Http\Controllers\Wallboard\WallboardController;
@@ -29,4 +30,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/reports', [ReportUiController::class, 'index'])->name('reports.index');
     Route::get('/reports/velocity', VelocityTable::class)->name('reports.velocity');
+    Route::get('/reports/timeseries', [TimeseriesController::class, 'index'])->name('reports.timeseries');
 });

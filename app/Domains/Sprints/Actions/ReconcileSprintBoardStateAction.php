@@ -2,10 +2,12 @@
 
 namespace App\Domains\Sprints\Actions;
 
+use App\Domains\Reporting\Queries\BurndownSeriesQuery;
 use App\Models\Card;
 use App\Models\Sprint;
 use App\Models\SprintSnapshot;
 use App\Models\SprintSnapshotCard;
+use Illuminate\Support\Facades\Cache;
 
 final class ReconcileSprintBoardStateAction
 {
@@ -132,6 +134,10 @@ final class ReconcileSprintBoardStateAction
                 'meta' => null,
             ]);
         }
+
+        $cacheTypes = config('wallboard.burndown.cache_types', ['ad_hoc', 'end']);
+        $cacheKey = BurndownSeriesQuery::dailyCacheKey($sprint->id, $cacheTypes);
+        Cache::forget($cacheKey);
 
         return $snapshot;
     }

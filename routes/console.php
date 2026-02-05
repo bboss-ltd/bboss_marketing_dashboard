@@ -28,3 +28,12 @@ Schedule::call(function () {
             app(TakeSprintSnapshotAction::class)->run($sprint, 'ad_hoc', 'scheduled');
         });
 })->hourly();
+
+Schedule::command('rollups:build --granularity=hour --recent=2')
+    ->hourlyAt(10);
+
+Schedule::command('rollups:build --granularity=day --recent=4')
+    ->dailyAt('02:10');
+
+Schedule::command('rollups:prune --keep-hourly=2 --keep-actions=4')
+    ->dailyAt('03:10');
