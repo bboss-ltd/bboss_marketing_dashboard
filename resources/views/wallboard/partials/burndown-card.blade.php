@@ -10,7 +10,7 @@
         </div>
     </div>
     <div style="margin-top: 10px;">
-        <div id="chartWrap" style="position: relative;">
+        <div id="chartWrap" style="position: relative;" wire:ignore>
             <canvas id="burndown"></canvas>
 
             <div id="chartTooltip" style="
@@ -38,6 +38,7 @@
     </div>
 </div>
 
+@once
 @push('scripts')
     <script>
         (function () {
@@ -57,8 +58,16 @@
             const yTicks = Number(cfg?.grid?.y_ticks ?? 5);
             const xWeekLines = !!(cfg?.grid?.x_week_lines ?? true);
             const tooltipEnabled = !!(cfg?.tooltip?.enabled ?? true);
-            const {actual, ideal, displayMode, percentBasis, startScopeForBasis} = W;
-            const {startOfDay, isoDow, safePct, roundPct} = W.helpers;
+            let actual = W.actual || [];
+            let ideal = W.ideal || [];
+            let displayMode = W.displayMode || 'percent';
+            let percentBasis = W.percentBasis || 'current_scope';
+            let startScopeForBasis = W.startScopeForBasis || 0;
+            let helpers = W.helpers || {};
+            let startOfDay = helpers.startOfDay || ((d) => d);
+            let isoDow = helpers.isoDow || (() => 1);
+            let safePct = helpers.safePct || (() => 0);
+            let roundPct = helpers.roundPct || ((v) => v);
 
             const fmtDate = new Intl.DateTimeFormat('en-GB', {year: 'numeric', month: '2-digit', day: '2-digit'});
             const fmtDateTime = new Intl.DateTimeFormat('en-GB', {
@@ -415,6 +424,20 @@
 
             draw();
             W.onResize.push(draw);
+            W.onData.push(() => {
+                actual = W.actual || [];
+                ideal = W.ideal || [];
+                displayMode = W.displayMode || 'percent';
+                percentBasis = W.percentBasis || 'current_scope';
+                startScopeForBasis = W.startScopeForBasis || 0;
+                helpers = W.helpers || {};
+                startOfDay = helpers.startOfDay || ((d) => d);
+                isoDow = helpers.isoDow || (() => 1);
+                safePct = helpers.safePct || (() => 0);
+                roundPct = helpers.roundPct || ((v) => v);
+                draw();
+            });
         })();
     </script>
 @endpush
+@endonce

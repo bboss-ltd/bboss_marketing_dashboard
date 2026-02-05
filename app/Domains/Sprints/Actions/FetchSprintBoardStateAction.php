@@ -42,8 +42,14 @@ final class FetchSprintBoardStateAction
         $customFields = $this->reader->fetchCustomFields($boardId);
         $lookup = $this->reader->buildDropdownLookup($customFields);
 
-        // "Estimation" dropdown custom field id
-        $estimationFieldId = $this->reader->findCustomFieldIdByName($customFields, 'Estimation');
+        $estimateFieldNames = config('trello_sync.sprint_board.estimate_field_names', ['Estimate', 'Estimation']);
+        $estimationFieldId = null;
+        foreach ($estimateFieldNames as $fieldName) {
+            $estimationFieldId = $this->reader->findCustomFieldIdByName($customFields, $fieldName);
+            if ($estimationFieldId) {
+                break;
+            }
+        }
 
         // Cards on board (includes customFieldItems)
         $cards = $this->reader->fetchCards($boardId);

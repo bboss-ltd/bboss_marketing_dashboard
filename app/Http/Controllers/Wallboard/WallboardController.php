@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Wallboard;
 
-use App\Domains\Wallboard\Actions\BuildWallboardViewDataAction;
 use App\Domains\Wallboard\Actions\ResolveWallboardSprintAction;
 use App\Domains\Wallboard\Actions\SyncWallboardAction;
 use App\Http\Controllers\Controller;
@@ -59,7 +58,6 @@ class WallboardController extends Controller
     public function sprint(
         Sprint $sprint,
         Request $request,
-        BuildWallboardViewDataAction $buildViewData,
     ) {
         // Burndown defaults: ad_hoc + end (end gives a final point if sprint is closed)
         $types = $request->filled('types')
@@ -72,7 +70,10 @@ class WallboardController extends Controller
             $types = ['ad_hoc', 'end'];
         }
 
-        return view('wallboard.sprint', $buildViewData->run($sprint, $types));
+        return view('wallboard.sprint', [
+            'sprint' => $sprint,
+            'types' => $types,
+        ]);
     }
 
     /**

@@ -42,6 +42,8 @@ return [
         'closed_status_label' => env('TRELLO_SPRINT_CLOSED_STATUS_LABEL', 'Closed'),
         'diverged_label_name' => env('TRELLO_SPRINT_DIVERGED_LABEL_NAME', 'Diverged Dates'),
         'diverged_label_color' => env('TRELLO_SPRINT_DIVERGED_LABEL_COLOR', 'red'),
+        'estimate_field_names' => array_values(array_filter(array_map('trim', explode(',', env('TRELLO_SPRINT_ESTIMATE_FIELD_NAMES', 'Estimate,Estimation'))))),
+        'custom_field_names' => array_values(array_filter(array_map('trim', explode(',', env('TRELLO_SPRINT_CUSTOM_FIELD_NAMES', 'Priority,Estimate'))))),
     ],
 
     // Poll cadence is handled by scheduler; this is what we consider "relevant"

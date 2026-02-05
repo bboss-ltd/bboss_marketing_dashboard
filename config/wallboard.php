@@ -18,6 +18,12 @@ return [
         // Whether to build a DAILY series (recommended). If false, plots snapshot points only.
         'daily_series' => true,
 
+        // Cache daily rollups for N days (0 disables caching).
+        'daily_cache_days' => 30,
+
+        // Snapshot types used for cached daily rollups.
+        'cache_types' => ['ad_hoc', 'end'],
+
         // Gridlines
         'grid' => [
             'enabled' => true,
